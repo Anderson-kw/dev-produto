@@ -1,0 +1,42 @@
+<div *ngIf="!logado">
+  <h1>🔐 Acesso Restrito</h1>
+  <input [(ngModel)]="usuario.usuario" placeholder="Usuário">
+  <input [(ngModel)]="usuario.senha" type="password" placeholder="Senha">
+  <button class="btn-primary" (click)="fazerLogin()">Entrar no Sistema</button>
+</div>
+
+<div *ngIf="logado">
+  
+  <div class="header-flex">
+    <h1>📦 Gestão de Estoque</h1>
+    <button class="btn-logout" (click)="sair()">Sair</button>
+  </div>
+
+  <div style="margin-bottom: 30px;">
+    <h3>Novo Produto</h3>
+    <input [(ngModel)]="novoProduto.nome" placeholder="Nome do Produto">
+    <input [(ngModel)]="novoProduto.preco" type="number" placeholder="Preço (R$)">
+    <input [(ngModel)]="novoProduto.descricao" placeholder="Descrição Detalhada">
+    <button class="btn-success" (click)="cadastrarProduto()">+ Salvar Produto</button>
+  </div>
+
+  <h3>Lista de Produtos</h3>
+  
+  <p *ngIf="listaProdutos.length === 0" style="text-align: center; color: #999;">
+    Nenhum produto cadastrado.
+  </p>
+
+  <ul>
+    <li *ngFor="let p of listaProdutos">
+      <div class="produto-header">
+        <span>
+          <strong>{{ p.nome }}</strong> 
+          <span class="preco">R$ {{ p.preco }}</span>
+        </span>
+        <button class="btn-danger" (click)="excluirProduto(p.id!)">Excluir</button>
+      </div>
+      <small>{{ p.descricao }}</small>
+    </li>
+  </ul>
+
+</div>

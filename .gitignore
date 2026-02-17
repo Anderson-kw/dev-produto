@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+dist/
+build/
+
+# Ambiente e Segredos
+.env
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
